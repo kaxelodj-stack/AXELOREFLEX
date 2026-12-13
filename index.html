@@ -1,80 +1,478 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
 <title>AXELOREFLEX</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{background:#17243a;padding:22px;text-align:center;border-bottom:2px solid #16c7a0}
-h1{color:#16c7a0;margin:0}
-main{max-width:600px;margin:auto;padding:18px}
-.card{background:#1c2b42;padding:20px;border-radius:15px;margin:15px 0}
+body{
+ margin:0;background:#101827;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#17243a;padding:22px 15px;
+ text-align:center;border-bottom:3px solid #16c7a0;
+}
+h1{color:#16c7a0;margin:0;font-size:27px}
+header p{color:#bdc9d9}
+main{max-width:650px;margin:auto;padding:15px}
+.card{
+ background:#1c2b42;padding:18px;
+ border-radius:15px;margin:14px 0;
+}
+h2{font-size:20px;margin-top:0}
 .points{font-size:30px;color:#16c7a0;font-weight:bold}
-button{background:#16c7a0;color:#102030;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;width:100%;margin-top:10px;font-size:16px}
-input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:0}
 .small{color:#b8c6d9;font-size:13px}
+input{
+ width:100%;padding:13px;margin:7px 0;
+ border:0;border-radius:8px;font-size:16px;
+}
+button{
+ background:#16c7a0;color:#102030;border:0;
+ padding:13px;border-radius:9px;
+ font-weight:bold;width:100%;margin-top:9px;
+ font-size:15px;cursor:pointer;
+}
+button:disabled{opacity:.45}
+.secondary{background:#30435e;color:white}
+.game-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.game{
+ background:#253954;padding:14px 9px;
+ border-radius:12px;text-align:center;
+ cursor:pointer;border:1px solid #40536c;
+}
+.game span{font-size:28px;display:block;margin-bottom:7px}
+.game strong{font-size:13px}
+.game:active{background:#16c7a0;color:#102030}
+.question{
+ background:#253954;padding:18px;
+ border-radius:12px;font-size:19px;
+ text-align:center;margin:15px 0;
+}
+.answer{
+ background:#30435e;color:white;
+ text-align:left;
+}
+.answer:active{background:#16c7a0;color:#102030}
+#jeu{display:none}
+#retour{display:none}
+#feedback{font-weight:bold;margin-top:12px}
+footer{text-align:center;color:#8292a8;padding:20px}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>AXELOREFLEX</h1>
-<p>Joue • Gagne des points • Amuse-toi</p>
+<p>🧠 Apprends • Joue • Réfléchis • Progresse</p>
 </header>
+
 <main>
-<div class="card">
-<h2>Bienvenue sur AXELOREFLEX !</h2>
-<p>Participe aux jeux et cumule des points.</p>
-</div>
 
-<div class="card">
-<h2>Mon compte</h2>
-<input id="nom" placeholder="Ton nom">
-<input id="telephone" placeholder="Ton numéro de téléphone">
-<input id="photo" type="file" accept="image/*">
-<button onclick="creerCompte()">Créer mon profil</button>
+<section class="card">
+<h2>Bienvenue sur AXELOREFLEX ! 🎮</h2>
+<p>La plateforme où apprendre devient un jeu.</p>
+<p class="small">10 jeux éducatifs pour les élèves du primaire,
+les collégiens et les étudiants.</p>
+</section>
+
+<section class="card">
+<h2>👤 Mon profil</h2>
+<input id="nom" placeholder="Ton prénom ou pseudonyme">
+<button onclick="creerCompte()">Enregistrer mon profil</button>
 <p id="profil" class="small"></p>
-</div>
+</section>
 
-<div class="card">
-<h2>Mon solde</h2>
+<section class="card">
+<h2>🏆 Mon solde de points</h2>
 <div class="points"><span id="points">0</span> points</div>
-<p>5 000 points = 1 000 FCFA</p>
-<p>Retrait minimum : 1 000 FCFA</p>
+<p>Chaque bonne réponse rapporte 10 points.</p>
+<p class="small">Les points sont des scores de jeu. Aucun retrait
+d'argent réel n'est actuellement activé.</p>
+</section>
+
+<section id="accueil">
+<div class="card">
+<h2>🎯 Choisis ton jeu</h2>
+<p class="small">Choisis un jeu et relève le défi !</p>
+
+<div class="game-grid">
+
+<div class="game" onclick="ouvrirJeu('quiz')">
+<span>🌍</span><strong>1. Culture générale</strong>
 </div>
 
-<div class="card">
-<h2>Quiz : calcul mental</h2>
-<p>Combien font 5 + 5 ?</p>
-<button onclick="repondre()">Répondre : 10</button>
-<p id="resultat"></p>
+<div class="game" onclick="ouvrirJeu('maths')">
+<span>➗</span><strong>2. Génie des maths</strong>
 </div>
 
-<div class="card">
-<h2>Mes retraits</h2>
-<p>Les retraits en argent réel ne sont pas encore activés.</p>
+<div class="game" onclick="ouvrirJeu('orthographe')">
+<span>✍️</span><strong>3. Orthographe</strong>
 </div>
-<p class="small">AXELOREFLEX © 2026</p>
+
+<div class="game" onclick="ouvrirJeu('memoire')">
+<span>🧠</span><strong>4. Mémoire magique</strong>
+</div>
+
+<div class="game" onclick="ouvrirJeu('logique')">
+<span>💡</span><strong>5. Défi logique</strong>
+</div>
+
+<div class="game" onclick="ouvrirJeu('geo')">
+<span>🗺️</span><strong>6. Explorateur du monde</strong>
+</div>
+
+<div class="game" onclick="ouvrirJeu('sciences')">
+<span>🔬</span><strong>7. Laboratoire des sciences</strong>
+</div>
+
+<div class="game" onclick="ouvrirJeu('anglais')">
+<span>🇬🇧</span><strong>8. English Master</strong>
+</div>
+
+<div class="game" onclick="ouvrirJeu('enigmes')">
+<span>🔎</span><strong>9. Royaume des énigmes</strong>
+</div>
+
+<div class="game" onclick="ouvrirJeu('mots')">
+<span>🔤</span><strong>10. Maître des mots</strong>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="jeu" class="card">
+<h2 id="titreJeu">Jeu</h2>
+<p id="niveau" class="small">Niveau : Débutant</p>
+<p id="progression" class="small"></p>
+
+<div class="question" id="question"></div>
+<div id="reponses"></div>
+<p id="feedback"></p>
+
+<button id="suivant" onclick="nouvelleQuestion()" style="display:none">
+Question suivante ➜
+</button>
+
+<button class="secondary" onclick="fermerJeu()">Retour aux jeux</button>
+</section>
+
+<section class="card">
+<h2>🥇 Mon parcours</h2>
+<p>Points accumulés : <strong id="total">0</strong></p>
+<p>Bonnes réponses : <strong id="bonnes">0</strong></p>
+<p>Questions jouées : <strong id="jouees">0</strong></p>
+<button class="secondary" onclick="reinitialiserStats()">Réinitialiser mes statistiques</button>
+<p class="small">Cette action ne supprime pas tes points.</p>
+</section>
+
+<section class="card">
+<h2>🎁 Récompenses</h2>
+<p>Continue à apprendre et à améliorer ton score.</p>
+<p class="small">Les récompenses financières ne sont pas disponibles
+pour le moment. Aucun paiement n'est garanti par les points.</p>
+</section>
+
 </main>
+
+<footer>AXELOREFLEX © 2026 - Apprendre en s'amusant.</footer>
+
 <script>
-let points=Number(localStorage.getItem("axelo_points")||0);
-document.getElementById("points").textContent=points;
+
+// =====================================
+// SAUVEGARDE DES DONNÉES
+// =====================================
+
+let points = Number(localStorage.getItem("axelo_points") || 0);
+let bonnes = Number(localStorage.getItem("axelo_bonnes") || 0);
+let jouees = Number(localStorage.getItem("axelo_jouees") || 0);
+
+let jeuActuel = "";
+let questionActuelle = null;
+let dejaRepondu = false;
+
+function sauvegarder(){
+ localStorage.setItem("axelo_points",points);
+ localStorage.setItem("axelo_bonnes",bonnes);
+ localStorage.setItem("axelo_jouees",jouees);
+ actualiser();
+}
+
+function actualiser(){
+ document.getElementById("points").textContent=points;
+ document.getElementById("total").textContent=points;
+ document.getElementById("bonnes").textContent=bonnes;
+ document.getElementById("jouees").textContent=jouees;
+}
+
+actualiser();
+
+// =====================================
+// PROFIL
+// =====================================
+
+let nomSauve=localStorage.getItem("axelo_nom") || "";
+
+document.getElementById("nom").value=nomSauve;
+
+if(nomSauve){
+ document.getElementById("profil").textContent="Bienvenue "+nomSauve+" !";
+}
+
 function creerCompte(){
-let nom=document.getElementById("nom").value.trim();
-let tel=document.getElementById("telephone").value.trim();
-if(!nom||!tel){alert("Remplis ton nom et ton numéro.");return;}
-localStorage.setItem("axelo_nom",nom);
-localStorage.setItem("axelo_tel",tel);
-document.getElementById("profil").textContent="Profil créé pour "+nom+" ("+tel+").";
+ let nom=document.getElementById("nom").value.trim();
+
+ if(!nom){
+  alert("Entre ton prénom ou pseudonyme.");
+  return;
+ }
+
+ localStorage.setItem("axelo_nom",nom);
+ document.getElementById("profil").textContent="Bienvenue "+nom+" !";
+ alert("Profil enregistré !");
 }
-function repondre(){
-points+=10;
-localStorage.setItem("axelo_points",points);
-document.getElementById("points").textContent=points;
-document.getElementById("resultat").textContent="Bravo ! 10 points ajoutés.";
+
+// =====================================
+// BASE DE DONNÉES DES JEUX
+// =====================================
+
+const jeux={
+
+quiz:{
+ titre:"🌍 Culture générale",
+ questions:[
+ ["Quelle est la capitale de la Côte d'Ivoire ?",["Bouaké","Abidjan","Yamoussoukro"],2],
+ ["Combien de continents existe-t-il ?",["5","6","7"],2],
+ ["Quel est le plus grand océan ?",["Pacifique","Atlantique","Indien"],0],
+ ["Qui a écrit Les Misérables ?",["Victor Hugo","Molière","Balzac"],0],
+ ["Quelle monnaie utilise la Côte d'Ivoire ?",["Naira","Franc CFA","Cedi"],1],
+ ["Quel pays est surnommé le pays des éléphants ?",["Ghana","Sénégal","Côte d'Ivoire"],2],
+ ["Combien de jours compte une année normale ?",["360","365","366"],1],
+ ["Quel est le contraire de courageux ?",["Brave","Lâche","Fort"],1]
+]},
+
+maths:{
+ titre:"➗ Génie des maths",
+ questions:[
+ ["Combien font 25 + 17 ?",["32","42","52"],1],
+ ["Combien font 9 × 8 ?",["72","81","64"],0],
+ ["Combien font 100 ÷ 4 ?",["20","25","40"],1],
+ ["Combien font 15 × 3 ?",["35","45","55"],1],
+ ["Combien font 120 - 45 ?",["65","75","85"],1],
+ ["Quel est le double de 36 ?",["62","72","82"],1],
+ ["Combien font 7 × 7 ?",["42","49","56"],1],
+ ["La moitié de 90 est ?",["35","40","45"],2]
+]},
+
+orthographe:{
+ titre:"✍️ Champion d'orthographe",
+ questions:[
+ ["Quelle écriture est correcte ?",["Apprendre","Aprendre","Apprandre"],0],
+ ["Quelle écriture est correcte ?",["Éducation","Éducassion","Éducacion"],0],
+ ["Quel mot est bien écrit ?",["Bibliothèque","Bibliotèque","Bibliotéque"],0],
+ ["Quelle écriture est correcte ?",["Connaissance","Conaissance","Connnaissance"],0],
+ ["Quel mot est correct ?",["Intélligent","Intelligent","Inteligent"],1],
+ ["Quelle écriture est correcte ?",["Développement","Dévelopement","Dévellopement"],0]
+]},
+
+memoire:{
+ titre:"🧠 Mémoire magique",
+ questions:[
+ ["Mémorise : 4 - 8 - 2. Quel était le deuxième chiffre ?",["4","8","2"],1],
+ ["Mémorise : 7 - 3 - 9. Quel était le dernier chiffre ?",["7","3","9"],2],
+ ["Mémorise : 2 - 5 - 6 - 1. Quel était le premier ?",["2","5","1"],0],
+ ["Mémorise : 8 - 4 - 3. Quel était le troisième ?",["8","4","3"],2],
+ ["Mémorise : 9 - 1 - 5. Quel était le deuxième ?",["9","1","5"],1]
+]},
+
+logique:{
+ titre:"💡 Défi logique",
+ questions:[
+ ["Quelle est la suite ? 2, 4, 6, 8, ?",["9","10","12"],1],
+ ["Quelle est la suite ? 5, 10, 15, 20, ?",["25","30","22"],0],
+ ["Quel nombre est différent ? 2, 4, 6, 9, 8",["4","9","8"],1],
+ ["Si tous les chats sont des animaux, un chat est-il un animal ?",["Oui","Non","Jamais"],0],
+ ["Quelle est la suite ? 1, 2, 4, 8, ?",["10","12","16"],2]
+]},
+
+geo:{
+ titre:"🗺️ Explorateur du monde",
+ questions:[
+ ["Quelle est la capitale du Ghana ?",["Accra","Lomé","Dakar"],0],
+ ["Quel est le plus grand pays d'Afrique ?",["Congo","Algérie","Nigeria"],1],
+ ["Sur quel continent se trouve le Japon ?",["Afrique","Asie","Europe"],1],
+ ["Quelle est la capitale du Sénégal ?",["Bamako","Dakar","Conakry"],1],
+ ["Quel océan borde la Côte d'Ivoire au sud ?",["Atlantique","Pacifique","Arctique"],0],
+ ["Quelle est la capitale du Burkina Faso ?",["Bobo-Dioulasso","Ouagadougou","Koudougou"],1]
+]},
+
+sciences:{
+ titre:"🔬 Laboratoire des sciences",
+ questions:[
+ ["Quel organe pompe le sang ?",["Le cerveau","Le cœur","Le poumon"],1],
+ ["Quelle planète est surnommée la planète rouge ?",["Mars","Vénus","Jupiter"],0],
+ ["Combien de pattes a une araignée ?",["6","8","10"],1],
+ ["Quel gaz respirons-nous principalement pour vivre ?",["Oxygène","Hélium","Hydrogène"],0],
+ ["Quelle partie de la plante absorbe l'eau ?",["Fleur","Feuille","Racine"],2],
+ ["Combien de dents possède normalement un adulte ?",["20","32","40"],1]
+]},
+
+anglais:{
+ titre:"🇬🇧 English Master",
+ questions:[
+ ["Que signifie Apple ?",["Orange","Pomme","Banane"],1],
+ ["Que signifie Book ?",["Livre","Stylo","Table"],0],
+ ["Comment dit-on Bonjour en anglais ?",["Goodbye","Hello","Thanks"],1],
+ ["Que signifie Water ?",["Feu","Eau","Terre"],1],
+ ["Que signifie School ?",["Maison","École","Voiture"],1],
+ ["Comment dit-on Merci ?",["Please","Sorry","Thank you"],2]
+]},
+
+enigmes:{
+ titre:"🔎 Royaume des énigmes",
+ questions:[
+ ["Qu'est-ce qui a des dents mais ne mange pas ?",["Un peigne","Un chat","Un arbre"],0],
+ ["Qu'est-ce qui monte mais ne descend jamais ?",["La pluie","L'âge","Le ballon"],1],
+ ["Qu'est-ce qui a des aiguilles mais ne coud pas ?",["Une montre","Une chaussure","Une porte"],0],
+ ["Plus on en enlève, plus il devient grand. Qu'est-ce ?",["Un trou","Un sac","Un arbre"],0],
+ ["Qu'est-ce qui a des pages mais ne parle pas ?",["Un livre","Une radio","Un téléphone"],0]
+]},
+
+mots:{
+ titre:"🔤 Maître des mots",
+ questions:[
+ ["Quel mot peut-on former avec les lettres C H A T ?",["CHAT","TACH","HCTA"],0],
+ ["Quel est le pluriel de cheval ?",["Chevals","Chevaux","Chevales"],1],
+ ["Quel est le féminin de acteur ?",["Acteure","Actrice","Acteur"],1],
+ ["Quel mot est un animal ?",["Table","Lion","Cahier"],1],
+ ["Quel est le synonyme de rapide ?",["Vite","Lent","Faible"],0],
+ ["Quel est le contraire de grand ?",["Long","Petit","Haut"],1]
+]}
+
+};
+
+// =====================================
+// OUVRIR UN JEU
+// =====================================
+
+function ouvrirJeu(id){
+ jeuActuel=id;
+ document.getElementById("accueil").style.display="none";
+ document.getElementById("jeu").style.display="block";
+ document.getElementById("titreJeu").textContent=jeux[id].titre;
+ nouvelleQuestion();
+ window.scrollTo(0,0);
 }
+
+// =====================================
+// QUESTION SUIVANTE
+// =====================================
+
+function nouvelleQuestion(){
+
+ let liste=jeux[jeuActuel].questions;
+ let q=liste[Math.floor(Math.random()*liste.length)];
+
+ questionActuelle=q;
+ dejaRepondu=false;
+
+ document.getElementById("question").textContent=q[0];
+ document.getElementById("feedback").textContent="";
+ document.getElementById("suivant").style.display="none";
+
+ let niveau="Débutant";
+
+ if(points>=500) niveau="Intermédiaire";
+ if(points>=1500) niveau="Expert";
+
+ document.getElementById("niveau").textContent="Niveau : "+niveau;
+ document.getElementById("progression").textContent=
+ "Bonne réponse = 10 points";
+
+ let zone=document.getElementById("reponses");
+ zone.innerHTML="";
+
+ q[1].forEach((rep,index)=>{
+  let btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=rep;
+  btn.onclick=()=>verifier(index);
+  zone.appendChild(btn);
+ });
+
+}
+
+// =====================================
+// VÉRIFIER LES RÉPONSES
+// =====================================
+
+function verifier(index){
+
+ if(dejaRepondu)return;
+ dejaRepondu=true;
+
+ jouees++;
+
+ let correcte=questionActuelle[2];
+ let boutons=document.querySelectorAll("#reponses button");
+
+ boutons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===correcte){
+   b.style.background="#16c7a0";
+   b.style.color="#102030";
+  }
+ });
+
+ let feedback=document.getElementById("feedback");
+
+ if(index===correcte){
+  points+=10;
+  bonnes++;
+  feedback.textContent="🎉 Bravo ! Bonne réponse : +10 points.";
+  feedback.style.color="#16c7a0";
+ }else{
+  feedback.textContent="❌ Mauvaise réponse. La bonne réponse est : "+
+  questionActuelle[1][correcte];
+  feedback.style.color="#ffb0a0";
+ }
+
+ sauvegarder();
+
+ document.getElementById("suivant").style.display="block";
+}
+
+// =====================================
+// RETOUR À L'ACCUEIL
+// =====================================
+
+function fermerJeu(){
+ document.getElementById("jeu").style.display="none";
+ document.getElementById("accueil").style.display="block";
+ window.scrollTo(0,0);
+}
+
+// =====================================
+// STATISTIQUES
+// =====================================
+
+function reinitialiserStats(){
+ if(confirm("Effacer les statistiques de bonnes réponses et questions jouées ?")){
+  bonnes=0;
+  jouees=0;
+  sauvegarder();
+ }
+}
+
 </script>
 </body>
 </html>
