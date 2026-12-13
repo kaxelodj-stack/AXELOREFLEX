@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,54 +6,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AXELOREFLEX</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-  text-align: center;
-  padding: 25px;
-}
-.container {
-  max-width: 450px;
-  margin: auto;
-  background: #1e293b;
-  padding: 25px;
-  border-radius: 15px;
-}
-h1 { color: #38bdf8; }
-button {
-  background: #0284c7;
-  color: white;
-  border: none;
-  padding: 14px 25px;
-  margin: 10px;
-  border-radius: 8px;
-  font-size: 16px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#17243a;padding:22px;text-align:center;border-bottom:2px solid #16c7a0}
+h1{color:#16c7a0;margin:0}
+main{max-width:600px;margin:auto;padding:18px}
+.card{background:#1c2b42;padding:20px;border-radius:15px;margin:15px 0}
+.points{font-size:30px;color:#16c7a0;font-weight:bold}
+button{background:#16c7a0;color:#102030;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;width:100%;margin-top:10px;font-size:16px}
+input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:0}
+.small{color:#b8c6d9;font-size:13px}
 </style>
 </head>
 <body>
-<div class="container">
+<header>
 <h1>AXELOREFLEX</h1>
-<p>Bienvenue sur votre plateforme de jeux et de quiz !</p>
-<h2>Mes points : <span id="points">0</span></h2>
-<button onclick="quiz()">Jouer au quiz</button>
+<p>Joue • Gagne des points • Amuse-toi</p>
+</header>
+<main>
+<div class="card">
+<h2>Bienvenue sur AXELOREFLEX !</h2>
+<p>Participe aux jeux et cumule des points.</p>
+</div>
+
+<div class="card">
+<h2>Mon compte</h2>
+<input id="nom" placeholder="Ton nom">
+<input id="telephone" placeholder="Ton numéro de téléphone">
+<input id="photo" type="file" accept="image/*">
+<button onclick="creerCompte()">Créer mon profil</button>
+<p id="profil" class="small"></p>
+</div>
+
+<div class="card">
+<h2>Mon solde</h2>
+<div class="points"><span id="points">0</span> points</div>
+<p>5 000 points = 1 000 FCFA</p>
+<p>Retrait minimum : 1 000 FCFA</p>
+</div>
+
+<div class="card">
+<h2>Quiz : calcul mental</h2>
+<p>Combien font 5 + 5 ?</p>
+<button onclick="repondre()">Répondre : 10</button>
 <p id="resultat"></p>
 </div>
-<script>
-let points = Number(localStorage.getItem("axelopoints")) || 0;
-document.getElementById("points").textContent = points;
 
-function quiz() {
-  let reponse = prompt("Combien font 5 + 5 ?");
-  if (reponse === "10") {
-    points += 10;
-    localStorage.setItem("axelopoints", points);
-    document.getElementById("points").textContent = points;
-    document.getElementById("resultat").textContent = "Bravo ! Tu gagnes 10 points.";
-  } else {
-    document.getElementById("resultat").textContent = "Essaie encore !";
-  }
+<div class="card">
+<h2>Mes retraits</h2>
+<p>Les retraits en argent réel ne sont pas encore activés.</p>
+</div>
+<p class="small">AXELOREFLEX © 2026</p>
+</main>
+<script>
+let points=Number(localStorage.getItem("axelo_points")||0);
+document.getElementById("points").textContent=points;
+function creerCompte(){
+let nom=document.getElementById("nom").value.trim();
+let tel=document.getElementById("telephone").value.trim();
+if(!nom||!tel){alert("Remplis ton nom et ton numéro.");return;}
+localStorage.setItem("axelo_nom",nom);
+localStorage.setItem("axelo_tel",tel);
+document.getElementById("profil").textContent="Profil créé pour "+nom+" ("+tel+").";
+}
+function repondre(){
+points+=10;
+localStorage.setItem("axelo_points",points);
+document.getElementById("points").textContent=points;
+document.getElementById("resultat").textContent="Bravo ! 10 points ajoutés.";
 }
 </script>
 </body>
