@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXELOREFLEX</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+.container {
+  max-width: 450px;
+  margin: auto;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+}
+h1 { color: #38bdf8; }
+button {
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  margin: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AXELOREFLEX</h1>
+<p>Bienvenue sur votre plateforme de jeux et de quiz !</p>
+<h2>Mes points : <span id="points">0</span></h2>
+<button onclick="quiz()">Jouer au quiz</button>
+<p id="resultat"></p>
+</div>
+<script>
+let points = Number(localStorage.getItem("axelopoints")) || 0;
+document.getElementById("points").textContent = points;
+
+function quiz() {
+  let reponse = prompt("Combien font 5 + 5 ?");
+  if (reponse === "10") {
+    points += 10;
+    localStorage.setItem("axelopoints", points);
+    document.getElementById("points").textContent = points;
+    document.getElementById("resultat").textContent = "Bravo ! Tu gagnes 10 points.";
+  } else {
+    document.getElementById("resultat").textContent = "Essaie encore !";
+  }
+}
+</script>
+</body>
+</html>
