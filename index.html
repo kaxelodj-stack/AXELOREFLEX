@@ -1,478 +1,107 @@
-
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>AXELOREFLEX</title>
-
+<meta name="description" content="AXELOREFLEX : dix mini-jeux gratuits pour apprendre et se divertir.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>AXELOREFLEX — Jeux gratuits</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#101827;color:#fff;
- font-family:Arial,sans-serif;
-}
-header{
- background:#17243a;padding:22px 15px;
- text-align:center;border-bottom:3px solid #16c7a0;
-}
-h1{color:#16c7a0;margin:0;font-size:27px}
-header p{color:#bdc9d9}
-main{max-width:650px;margin:auto;padding:15px}
-.card{
- background:#1c2b42;padding:18px;
- border-radius:15px;margin:14px 0;
-}
-h2{font-size:20px;margin-top:0}
-.points{font-size:30px;color:#16c7a0;font-weight:bold}
-.small{color:#b8c6d9;font-size:13px}
-input{
- width:100%;padding:13px;margin:7px 0;
- border:0;border-radius:8px;font-size:16px;
-}
-button{
- background:#16c7a0;color:#102030;border:0;
- padding:13px;border-radius:9px;
- font-weight:bold;width:100%;margin-top:9px;
- font-size:15px;cursor:pointer;
-}
-button:disabled{opacity:.45}
-.secondary{background:#30435e;color:white}
-.game-grid{
- display:grid;grid-template-columns:1fr 1fr;gap:10px;
-}
-.game{
- background:#253954;padding:14px 9px;
- border-radius:12px;text-align:center;
- cursor:pointer;border:1px solid #40536c;
-}
-.game span{font-size:28px;display:block;margin-bottom:7px}
-.game strong{font-size:13px}
-.game:active{background:#16c7a0;color:#102030}
-.question{
- background:#253954;padding:18px;
- border-radius:12px;font-size:19px;
- text-align:center;margin:15px 0;
-}
-.answer{
- background:#30435e;color:white;
- text-align:left;
-}
-.answer:active{background:#16c7a0;color:#102030}
-#jeu{display:none}
-#retour{display:none}
-#feedback{font-weight:bold;margin-top:12px}
-footer{text-align:center;color:#8292a8;padding:20px}
+:root{--bg:#0b1220;--panel:#121e31;--panel2:#1a2a42;--text:#f5f7fb;--muted:#a9b7ca;--a:#43d6a0;--b:#60a5fa;--gold:#ffd166;--danger:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c3150 0,#0b1220 48%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+header{padding:24px 16px 18px;text-align:center;background:linear-gradient(135deg,#173451,#17243a 65%,#26345a);border-bottom:1px solid #34465f}
+.logo{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--a),var(--b));color:#071321;font-size:30px;font-weight:900;box-shadow:0 8px 24px #0005}
+h1{font-size:clamp(25px,6vw,36px);margin:10px 0 4px;letter-spacing:.5px}header p{margin:0;color:#c7d5e8}
+.wrap{max-width:980px;margin:auto;padding:16px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
+.pill{background:#17263c;border:1px solid #344a65;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:13px}
+h2{font-size:21px;margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game{background:linear-gradient(145deg,#192a42,#111c2e);border:1px solid #31445e;border-radius:18px;padding:15px;text-align:left;color:var(--text);min-height:148px;cursor:pointer;transition:.15s}
+.game:active{transform:scale(.98)}.emoji{font-size:34px;display:block;margin-bottom:8px}.game strong{display:block;font-size:16px}.game small{display:block;color:var(--muted);margin-top:5px;line-height:1.35}
+button{font:inherit}.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--a);color:#062016;font-weight:800;cursor:pointer}.btn.secondary{background:#2a3d58;color:var(--text);border:1px solid #47617f}.btn:disabled{opacity:.45}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
+#screen{display:none;background:#111e30;border:1px solid #344a65;border-radius:20px;padding:16px;margin-top:12px}
+.gamehead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.gamehead h2{margin:0}
+#play{margin-top:16px;min-height:220px}
+.center{text-align:center}.big{font-size:38px;font-weight:900}.muted{color:var(--muted)}.question{font-size:20px;font-weight:750;margin:14px 0}
+.answers{display:grid;gap:9px}.answer{background:#20334d;border:1px solid #405a78;color:white;border-radius:12px;padding:12px;text-align:left;cursor:pointer}.answer:active{background:#315477}
+input,select{background:#0b1627;color:white;border:1px solid #47617f;border-radius:10px;padding:12px;font:inherit;max-width:100%}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:15px auto}
+.tile{aspect-ratio:1;background:#263d5a;border:1px solid #54708f;border-radius:12px;color:white;font-size:26px;font-weight:800;cursor:pointer}
+.tile.done{background:#174b42;border-color:#43d6a0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:14px auto}
+.cell{aspect-ratio:1;border-radius:12px;background:#263d5a;color:white;border:1px solid #54708f;font-size:38px;font-weight:900}
+canvas{display:block;width:min(100%,420px);height:auto;background:#071321;border:1px solid #3c5574;border-radius:14px;margin:12px auto;touch-action:none}
+.hint{font-size:13px;color:var(--muted);line-height:1.5}.scoreline{color:var(--gold);font-weight:800;margin-top:8px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game{min-height:158px}}
 </style>
 </head>
-
 <body>
-
-<header>
-<h1>AXELOREFLEX</h1>
-<p>🧠 Apprends • Joue • Réfléchis • Progresse</p>
-</header>
-
-<main>
-
-<section class="card">
-<h2>Bienvenue sur AXELOREFLEX ! 🎮</h2>
-<p>La plateforme où apprendre devient un jeu.</p>
-<p class="small">10 jeux éducatifs pour les élèves du primaire,
-les collégiens et les étudiants.</p>
-</section>
-
-<section class="card">
-<h2>👤 Mon profil</h2>
-<input id="nom" placeholder="Ton prénom ou pseudonyme">
-<button onclick="creerCompte()">Enregistrer mon profil</button>
-<p id="profil" class="small"></p>
-</section>
-
-<section class="card">
-<h2>🏆 Mon solde de points</h2>
-<div class="points"><span id="points">0</span> points</div>
-<p>Chaque bonne réponse rapporte 10 points.</p>
-<p class="small">Les points sont des scores de jeu. Aucun retrait
-d'argent réel n'est actuellement activé.</p>
-</section>
-
-<section id="accueil">
-<div class="card">
-<h2>🎯 Choisis ton jeu</h2>
-<p class="small">Choisis un jeu et relève le défi !</p>
-
-<div class="game-grid">
-
-<div class="game" onclick="ouvrirJeu('quiz')">
-<span>🌍</span><strong>1. Culture générale</strong>
+<header><div class="logo">A</div><h1>AXELOREFLEX</h1><p>Apprends • Joue • Réfléchis • Amuse-toi</p></header>
+<div class="wrap">
+ <div class="topline"><span class="pill">🎮 10 jeux gratuits</span><span class="pill">📴 Jouable hors connexion après le premier chargement</span></div>
+ <main id="home">
+  <h2>Choisis ton jeu</h2>
+  <div class="grid" id="games"></div>
+  <p class="hint">Aucun compte, aucun paiement, aucun dépôt. Les scores sont enregistrés uniquement sur cet appareil.</p>
+ </main>
+ <section id="screen">
+  <div class="gamehead"><h2 id="gameTitle">Jeu</h2><button class="btn secondary" id="back">← Retour aux jeux</button></div>
+  <div id="play"></div>
+ </section>
 </div>
-
-<div class="game" onclick="ouvrirJeu('maths')">
-<span>➗</span><strong>2. Génie des maths</strong>
-</div>
-
-<div class="game" onclick="ouvrirJeu('orthographe')">
-<span>✍️</span><strong>3. Orthographe</strong>
-</div>
-
-<div class="game" onclick="ouvrirJeu('memoire')">
-<span>🧠</span><strong>4. Mémoire magique</strong>
-</div>
-
-<div class="game" onclick="ouvrirJeu('logique')">
-<span>💡</span><strong>5. Défi logique</strong>
-</div>
-
-<div class="game" onclick="ouvrirJeu('geo')">
-<span>🗺️</span><strong>6. Explorateur du monde</strong>
-</div>
-
-<div class="game" onclick="ouvrirJeu('sciences')">
-<span>🔬</span><strong>7. Laboratoire des sciences</strong>
-</div>
-
-<div class="game" onclick="ouvrirJeu('anglais')">
-<span>🇬🇧</span><strong>8. English Master</strong>
-</div>
-
-<div class="game" onclick="ouvrirJeu('enigmes')">
-<span>🔎</span><strong>9. Royaume des énigmes</strong>
-</div>
-
-<div class="game" onclick="ouvrirJeu('mots')">
-<span>🔤</span><strong>10. Maître des mots</strong>
-</div>
-
-</div>
-</div>
-</section>
-
-<section id="jeu" class="card">
-<h2 id="titreJeu">Jeu</h2>
-<p id="niveau" class="small">Niveau : Débutant</p>
-<p id="progression" class="small"></p>
-
-<div class="question" id="question"></div>
-<div id="reponses"></div>
-<p id="feedback"></p>
-
-<button id="suivant" onclick="nouvelleQuestion()" style="display:none">
-Question suivante ➜
-</button>
-
-<button class="secondary" onclick="fermerJeu()">Retour aux jeux</button>
-</section>
-
-<section class="card">
-<h2>🥇 Mon parcours</h2>
-<p>Points accumulés : <strong id="total">0</strong></p>
-<p>Bonnes réponses : <strong id="bonnes">0</strong></p>
-<p>Questions jouées : <strong id="jouees">0</strong></p>
-<button class="secondary" onclick="reinitialiserStats()">Réinitialiser mes statistiques</button>
-<p class="small">Cette action ne supprime pas tes points.</p>
-</section>
-
-<section class="card">
-<h2>🎁 Récompenses</h2>
-<p>Continue à apprendre et à améliorer ton score.</p>
-<p class="small">Les récompenses financières ne sont pas disponibles
-pour le moment. Aucun paiement n'est garanti par les points.</p>
-</section>
-
-</main>
-
-<footer>AXELOREFLEX © 2026 - Apprendre en s'amusant.</footer>
-
+<footer>AXELOREFLEX © — Divertissement gratuit pour tous.</footer>
 <script>
-
-// =====================================
-// SAUVEGARDE DES DONNÉES
-// =====================================
-
-let points = Number(localStorage.getItem("axelo_points") || 0);
-let bonnes = Number(localStorage.getItem("axelo_bonnes") || 0);
-let jouees = Number(localStorage.getItem("axelo_jouees") || 0);
-
-let jeuActuel = "";
-let questionActuelle = null;
-let dejaRepondu = false;
-
-function sauvegarder(){
- localStorage.setItem("axelo_points",points);
- localStorage.setItem("axelo_bonnes",bonnes);
- localStorage.setItem("axelo_jouees",jouees);
- actualiser();
+const $=s=>document.querySelector(s);
+const games=[
+ ['quiz','🧠','Quiz intelligent','Culture générale et connaissances'],
+ ['math','➗','Défi mathématique','Calcul mental et rapidité'],
+ ['words','🔤','Génie des mots','Vocabulaire et orthographe'],
+ ['memory','🃏','Mémoire magique','Retrouve les paires'],
+ ['puzzle','🧩','Casse-tête','Logique et réflexion'],
+ ['car','🏎️','Course automobile','Évite les voitures sur la route'],
+ ['moto','🏍️','Moto Racing','Slalome et évite les obstacles'],
+ ['runner','🏃','Course folle','Saute par-dessus les obstacles'],
+ ['basket','🏀','Basket Challenge','Vise le panier'],
+ ['duel','❎','Duel des cerveaux','Morpion contre l’ordinateur']
+];
+let current='',timer=null,raf=null,gameState={};
+function scores(){try{return JSON.parse(localStorage.getItem('axelo_scores')||'{}')}catch(e){return {}}}
+function saveScore(id,n){let s=scores();s[id]=Math.max(s[id]||0,n);localStorage.setItem('axelo_scores',JSON.stringify(s))}
+function renderHome(){
+ $('#games').innerHTML=games.map(g=>`<button class="game" data-game="${g[0]}"><span class="emoji">${g[1]}</span><strong>${g[2]}</strong><small>${g[3]}</small><small class="scoreline">Record : ${scores()[g[0]]||0}</small></button>`).join('');
+ document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>start(b.dataset.game));
 }
-
-function actualiser(){
- document.getElementById("points").textContent=points;
- document.getElementById("total").textContent=points;
- document.getElementById("bonnes").textContent=bonnes;
- document.getElementById("jouees").textContent=jouees;
-}
-
-actualiser();
-
-// =====================================
-// PROFIL
-// =====================================
-
-let nomSauve=localStorage.getItem("axelo_nom") || "";
-
-document.getElementById("nom").value=nomSauve;
-
-if(nomSauve){
- document.getElementById("profil").textContent="Bienvenue "+nomSauve+" !";
-}
-
-function creerCompte(){
- let nom=document.getElementById("nom").value.trim();
-
- if(!nom){
-  alert("Entre ton prénom ou pseudonyme.");
-  return;
- }
-
- localStorage.setItem("axelo_nom",nom);
- document.getElementById("profil").textContent="Bienvenue "+nom+" !";
- alert("Profil enregistré !");
-}
-
-// =====================================
-// BASE DE DONNÉES DES JEUX
-// =====================================
-
-const jeux={
-
-quiz:{
- titre:"🌍 Culture générale",
- questions:[
- ["Quelle est la capitale de la Côte d'Ivoire ?",["Bouaké","Abidjan","Yamoussoukro"],2],
- ["Combien de continents existe-t-il ?",["5","6","7"],2],
- ["Quel est le plus grand océan ?",["Pacifique","Atlantique","Indien"],0],
- ["Qui a écrit Les Misérables ?",["Victor Hugo","Molière","Balzac"],0],
- ["Quelle monnaie utilise la Côte d'Ivoire ?",["Naira","Franc CFA","Cedi"],1],
- ["Quel pays est surnommé le pays des éléphants ?",["Ghana","Sénégal","Côte d'Ivoire"],2],
- ["Combien de jours compte une année normale ?",["360","365","366"],1],
- ["Quel est le contraire de courageux ?",["Brave","Lâche","Fort"],1]
-]},
-
-maths:{
- titre:"➗ Génie des maths",
- questions:[
- ["Combien font 25 + 17 ?",["32","42","52"],1],
- ["Combien font 9 × 8 ?",["72","81","64"],0],
- ["Combien font 100 ÷ 4 ?",["20","25","40"],1],
- ["Combien font 15 × 3 ?",["35","45","55"],1],
- ["Combien font 120 - 45 ?",["65","75","85"],1],
- ["Quel est le double de 36 ?",["62","72","82"],1],
- ["Combien font 7 × 7 ?",["42","49","56"],1],
- ["La moitié de 90 est ?",["35","40","45"],2]
-]},
-
-orthographe:{
- titre:"✍️ Champion d'orthographe",
- questions:[
- ["Quelle écriture est correcte ?",["Apprendre","Aprendre","Apprandre"],0],
- ["Quelle écriture est correcte ?",["Éducation","Éducassion","Éducacion"],0],
- ["Quel mot est bien écrit ?",["Bibliothèque","Bibliotèque","Bibliotéque"],0],
- ["Quelle écriture est correcte ?",["Connaissance","Conaissance","Connnaissance"],0],
- ["Quel mot est correct ?",["Intélligent","Intelligent","Inteligent"],1],
- ["Quelle écriture est correcte ?",["Développement","Dévelopement","Dévellopement"],0]
-]},
-
-memoire:{
- titre:"🧠 Mémoire magique",
- questions:[
- ["Mémorise : 4 - 8 - 2. Quel était le deuxième chiffre ?",["4","8","2"],1],
- ["Mémorise : 7 - 3 - 9. Quel était le dernier chiffre ?",["7","3","9"],2],
- ["Mémorise : 2 - 5 - 6 - 1. Quel était le premier ?",["2","5","1"],0],
- ["Mémorise : 8 - 4 - 3. Quel était le troisième ?",["8","4","3"],2],
- ["Mémorise : 9 - 1 - 5. Quel était le deuxième ?",["9","1","5"],1]
-]},
-
-logique:{
- titre:"💡 Défi logique",
- questions:[
- ["Quelle est la suite ? 2, 4, 6, 8, ?",["9","10","12"],1],
- ["Quelle est la suite ? 5, 10, 15, 20, ?",["25","30","22"],0],
- ["Quel nombre est différent ? 2, 4, 6, 9, 8",["4","9","8"],1],
- ["Si tous les chats sont des animaux, un chat est-il un animal ?",["Oui","Non","Jamais"],0],
- ["Quelle est la suite ? 1, 2, 4, 8, ?",["10","12","16"],2]
-]},
-
-geo:{
- titre:"🗺️ Explorateur du monde",
- questions:[
- ["Quelle est la capitale du Ghana ?",["Accra","Lomé","Dakar"],0],
- ["Quel est le plus grand pays d'Afrique ?",["Congo","Algérie","Nigeria"],1],
- ["Sur quel continent se trouve le Japon ?",["Afrique","Asie","Europe"],1],
- ["Quelle est la capitale du Sénégal ?",["Bamako","Dakar","Conakry"],1],
- ["Quel océan borde la Côte d'Ivoire au sud ?",["Atlantique","Pacifique","Arctique"],0],
- ["Quelle est la capitale du Burkina Faso ?",["Bobo-Dioulasso","Ouagadougou","Koudougou"],1]
-]},
-
-sciences:{
- titre:"🔬 Laboratoire des sciences",
- questions:[
- ["Quel organe pompe le sang ?",["Le cerveau","Le cœur","Le poumon"],1],
- ["Quelle planète est surnommée la planète rouge ?",["Mars","Vénus","Jupiter"],0],
- ["Combien de pattes a une araignée ?",["6","8","10"],1],
- ["Quel gaz respirons-nous principalement pour vivre ?",["Oxygène","Hélium","Hydrogène"],0],
- ["Quelle partie de la plante absorbe l'eau ?",["Fleur","Feuille","Racine"],2],
- ["Combien de dents possède normalement un adulte ?",["20","32","40"],1]
-]},
-
-anglais:{
- titre:"🇬🇧 English Master",
- questions:[
- ["Que signifie Apple ?",["Orange","Pomme","Banane"],1],
- ["Que signifie Book ?",["Livre","Stylo","Table"],0],
- ["Comment dit-on Bonjour en anglais ?",["Goodbye","Hello","Thanks"],1],
- ["Que signifie Water ?",["Feu","Eau","Terre"],1],
- ["Que signifie School ?",["Maison","École","Voiture"],1],
- ["Comment dit-on Merci ?",["Please","Sorry","Thank you"],2]
-]},
-
-enigmes:{
- titre:"🔎 Royaume des énigmes",
- questions:[
- ["Qu'est-ce qui a des dents mais ne mange pas ?",["Un peigne","Un chat","Un arbre"],0],
- ["Qu'est-ce qui monte mais ne descend jamais ?",["La pluie","L'âge","Le ballon"],1],
- ["Qu'est-ce qui a des aiguilles mais ne coud pas ?",["Une montre","Une chaussure","Une porte"],0],
- ["Plus on en enlève, plus il devient grand. Qu'est-ce ?",["Un trou","Un sac","Un arbre"],0],
- ["Qu'est-ce qui a des pages mais ne parle pas ?",["Un livre","Une radio","Un téléphone"],0]
-]},
-
-mots:{
- titre:"🔤 Maître des mots",
- questions:[
- ["Quel mot peut-on former avec les lettres C H A T ?",["CHAT","TACH","HCTA"],0],
- ["Quel est le pluriel de cheval ?",["Chevals","Chevaux","Chevales"],1],
- ["Quel est le féminin de acteur ?",["Acteure","Actrice","Acteur"],1],
- ["Quel mot est un animal ?",["Table","Lion","Cahier"],1],
- ["Quel est le synonyme de rapide ?",["Vite","Lent","Faible"],0],
- ["Quel est le contraire de grand ?",["Long","Petit","Haut"],1]
-]}
-
-};
-
-// =====================================
-// OUVRIR UN JEU
-// =====================================
-
-function ouvrirJeu(id){
- jeuActuel=id;
- document.getElementById("accueil").style.display="none";
- document.getElementById("jeu").style.display="block";
- document.getElementById("titreJeu").textContent=jeux[id].titre;
- nouvelleQuestion();
- window.scrollTo(0,0);
-}
-
-// =====================================
-// QUESTION SUIVANTE
-// =====================================
-
-function nouvelleQuestion(){
-
- let liste=jeux[jeuActuel].questions;
- let q=liste[Math.floor(Math.random()*liste.length)];
-
- questionActuelle=q;
- dejaRepondu=false;
-
- document.getElementById("question").textContent=q[0];
- document.getElementById("feedback").textContent="";
- document.getElementById("suivant").style.display="none";
-
- let niveau="Débutant";
-
- if(points>=500) niveau="Intermédiaire";
- if(points>=1500) niveau="Expert";
-
- document.getElementById("niveau").textContent="Niveau : "+niveau;
- document.getElementById("progression").textContent=
- "Bonne réponse = 10 points";
-
- let zone=document.getElementById("reponses");
- zone.innerHTML="";
-
- q[1].forEach((rep,index)=>{
-  let btn=document.createElement("button");
-  btn.className="answer";
-  btn.textContent=rep;
-  btn.onclick=()=>verifier(index);
-  zone.appendChild(btn);
- });
-
-}
-
-// =====================================
-// VÉRIFIER LES RÉPONSES
-// =====================================
-
-function verifier(index){
-
- if(dejaRepondu)return;
- dejaRepondu=true;
-
- jouees++;
-
- let correcte=questionActuelle[2];
- let boutons=document.querySelectorAll("#reponses button");
-
- boutons.forEach((b,i)=>{
-  b.disabled=true;
-  if(i===correcte){
-   b.style.background="#16c7a0";
-   b.style.color="#102030";
-  }
- });
-
- let feedback=document.getElementById("feedback");
-
- if(index===correcte){
-  points+=10;
-  bonnes++;
-  feedback.textContent="🎉 Bravo ! Bonne réponse : +10 points.";
-  feedback.style.color="#16c7a0";
- }else{
-  feedback.textContent="❌ Mauvaise réponse. La bonne réponse est : "+
-  questionActuelle[1][correcte];
-  feedback.style.color="#ffb0a0";
- }
-
- sauvegarder();
-
- document.getElementById("suivant").style.display="block";
-}
-
-// =====================================
-// RETOUR À L'ACCUEIL
-// =====================================
-
-function fermerJeu(){
- document.getElementById("jeu").style.display="none";
- document.getElementById("accueil").style.display="block";
- window.scrollTo(0,0);
-}
-
-// =====================================
-// STATISTIQUES
-// =====================================
-
-function reinitialiserStats(){
- if(confirm("Effacer les statistiques de bonnes réponses et questions jouées ?")){
-  bonnes=0;
-  jouees=0;
-  sauvegarder();
- }
-}
-
+function start(id){stopLoops();current=id;$('#home').style.display='none';$('#screen').style.display='block';let g=games.find(x=>x[0]===id);$('#gameTitle').textContent=g[1]+' '+g[2];let f=({quiz:quiz,math:math,words:words,memory:memory,puzzle:puzzle,car:()=>drive('car'),moto:()=>drive('moto'),runner:runner,basket:basket,duel:duel})[id];f()}
+function stopLoops(){if(timer)clearInterval(timer);if(raf)cancelAnimationFrame(raf);timer=null;raf=null}
+$('#back').onclick=()=>{stopLoops();$('#screen').style.display='none';$('#home').style.display='block';renderHome()}
+function finish(id,score,msg){saveScore(id,score);$('#play').innerHTML=`<div class="center"><div class="big">🎉</div><h3>${msg||'Bien joué !'}</h3><p class="scoreline">Score : ${score}</p><p class="muted">Record : ${scores()[id]||score}</p><button class="btn" onclick="start('${id}')">Rejouer</button> <button class="btn secondary" onclick="$('#back').click()">Autres jeux</button></div>`}
+const quizData=[
+ ['Quelle est la capitale de la Côte d’Ivoire ?',['Yamoussoukro','Bouaké','Abidjan'],0],
+ ['Combien font 7 × 8 ?',['54','56','64'],1],
+ ['Quelle planète est surnommée la planète rouge ?',['Vénus','Mars','Jupiter'],1],
+ ['Combien de côtés a un hexagone ?',['5','6','8'],1],
+ ['Quel est le contraire de « rapide » ?',['Lent','Fort','Grand'],0],
+ ['Quel organe permet principalement de respirer ?',['Le cœur','Les poumons','Le foie'],1],
+ ['Combien de minutes y a-t-il dans une heure ?',['50','60','100'],1],
+ ['Quel est le plus grand océan ?',['Atlantique','Indien','Pacifique'],2],
+ ['Quelle est la langue officielle du Brésil ?',['Espagnol','Portugais','Français'],1],
+ ['Combien font 100 ÷ 4 ?',['20','25','40'],1]
+];
+function quiz(){let i=0,sc=0;function show(){if(i>=quizData.length)return finish('quiz',sc,'Quiz terminé !');let q=quizData[i];$('#play').innerHTML=`<div class="muted">Question ${i+1}/${quizData.length} • Bonnes réponses : ${sc}</div><div class="question">${q[0]}</div><div class="answers">${q[1].map((a,j)=>`<button class="answer" data-a="${j}">${a}</button>`).join('')}</div>`;document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(+b.dataset.a===q[2])sc++;i++;show()})}show()}
+function math(){let n=0,sc=0;function next(){if(n>=10)return finish('math',sc,'Défi terminé !');let a=2+Math.floor(Math.random()*12),b=2+Math.floor(Math.random()*10),op=Math.random()<.5?'×':'+';let ans=op==='×'?a*b:a+b;$('#play').innerHTML=`<div class="muted">Calcul ${n+1}/10 • Score : ${sc}</div><div class="question">${a} ${op} ${b} = ?</div><div class="row"><input id="mathAns" type="number" inputmode="numeric" placeholder="Ta réponse"><button class="btn" id="check">Valider</button></div>`;$('#check').onclick=()=>{if(+$('#mathAns').value===ans)sc++;n++;next()};$('#mathAns').onkeydown=e=>{if(e.key==='Enter')$('#check').click()}}next()}
+const wordQs=[['Quel mot est correctement écrit ?',['Apprendre','Aprendre','Aprendre'],0],['Quel est le féminin de « heureux » ?',['Heureuse','Heureuxse','Heureux'],0],['Quel mot signifie le contraire de « commencer » ?',['Débuter','Finir','Créer'],1],['Quel est le pluriel de « cheval » ?',['Chevals','Chevaux','Chevalsx'],1],['Complète : Nous ___ à l’école.',['va','vas','allons'],2]];
+function words(){let i=0,sc=0;function next(){if(i===wordQs.length)return finish('words',sc,'Défi des mots terminé !');let q=wordQs[i];$('#play').innerHTML=`<div class="muted">Question ${i+1}/${wordQs.length}</div><div class="question">${q[0]}</div><div class="answers">${q[1].map((a,j)=>`<button class="answer" data-w="${j}">${a}</button>`).join('')}</div>`;document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{if(+b.dataset.w===q[2])sc++;i++;next()})}next()}
+function memory(){let vals=['🍎','🚗','⭐','🐱','⚽','🌙','🍀','🎈'];let arr=[...vals,...vals].sort(()=>Math.random()-.5),open=[],matched=[],moves=0;$('#play').innerHTML=`<p class="center muted">Retourne les cartes et retrouve les 8 paires.</p><div class="tiles" id="tiles">${arr.map((v,i)=>`<button class="tile" data-i="${i}">?</button>`).join('')}</div><p class="center" id="moves">Coups : 0</p>`;document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{let i=+b.dataset.i;if(open.length===2||matched.includes(i)||open.includes(i))return;open.push(i);b.textContent=arr[i];if(open.length===2){moves++;$('#moves').textContent='Coups : '+moves;if(arr[open[0]]===arr[open[1]]){matched.push(...open);open=[];matched.forEach(k=>document.querySelector(`[data-i="${k}"]`).classList.add('done'));if(matched.length===16)setTimeout(()=>finish('memory',Math.max(1,100-moves),'Toutes les paires trouvées !'),300)}else{let pair=[...open];setTimeout(()=>{pair.forEach(k=>document.querySelector(`[data-i="${k}"]`).textContent='?');open=[]},650)}}})}
+function puzzle(){let seq=[],pos=0,level=1;function round(){seq=Array.from({length:level+2},()=>Math.floor(Math.random()*4));pos=0;$('#play').innerHTML=`<p class="center">Mémorise la séquence puis reproduis-la.</p><div class="tiles" style="grid-template-columns:repeat(2,1fr)">${['🔴','🟢','🔵','🟡'].map((v,i)=>`<button class="tile" data-p="${i}">${v}</button>`).join('')}</div><p class="center" id="pmsg">Observe...</p>`;let buttons=[...document.querySelectorAll('[data-p]')];let k=0;function flash(){if(k<seq.length){$('#pmsg').textContent='Observe la séquence : '+(k+1)+'/'+seq.length;buttons[seq[k]].style.filter='brightness(1.8)';setTimeout(()=>{buttons[seq[k]].style.filter='';k++;setTimeout(flash,250)},400)}else{$('#pmsg').textContent='À toi de jouer !';buttons.forEach(b=>b.onclick=()=>{if(+b.dataset.p!==seq[pos])return finish('puzzle',level-1,'Fin de la partie');pos++;if(pos===seq.length){level++;round()}})}}flash()}round()}
+function drive(id){let isMoto=id==='moto',score=0,lane=1,ob=[],tick=0,ended=false;$('#play').innerHTML=`<p class="center muted">${isMoto?'Pilote la moto':'Conduis la voiture'} : change de voie pour éviter les obstacles.</p><canvas id="cv" width="360" height="480"></canvas><div class="row"><button class="btn secondary" id="left">◀ Gauche</button><button class="btn secondary" id="right">Droite ▶</button></div><p class="center scoreline" id="dscore">Score : 0</p><p class="center hint">Tu peux aussi toucher le côté gauche ou droit de la route.</p>`;let c=$('#cv'),x=c.getContext('2d');function draw(){x.fillStyle='#263a31';x.fillRect(0,0,360,480);x.fillStyle='#343b49';x.fillRect(55,0,250,480);x.strokeStyle='#f5f5f5';x.setLineDash([22,18]);x.lineWidth=4;x.beginPath();x.moveTo(138,0);x.lineTo(138,480);x.moveTo(222,0);x.lineTo(222,480);x.stroke();x.setLineDash([]);ob.forEach(o=>{x.fillStyle='#fb7185';x.fillRect(75+o.lane*84,o.y,38,55)});x.fillStyle=isMoto?'#60a5fa':'#43d6a0';x.fillRect(78+lane*84,390,isMoto?30:38,58);x.fillStyle='white';x.font='bold 17px Arial';x.fillText('Score '+score,12,25)}function step(){if(ended)return;tick++;if(tick%42===0)ob.push({lane:Math.floor(Math.random()*3),y:-60});ob.forEach(o=>o.y+=5);if(ob.some(o=>o.lane===lane&&o.y>335&&o.y<445)){ended=true;stopLoops();finish(id,score,'Accident ! Essaie encore.');return}ob=ob.filter(o=>o.y<500);if(tick%10===0){score++;$('#dscore').textContent='Score : '+score}draw();raf=requestAnimationFrame(step)}function move(d){lane=Math.max(0,Math.min(2,lane+d))}$('#left').onclick=()=>move(-1);$('#right').onclick=()=>move(1);c.onclick=e=>{let r=c.getBoundingClientRect();move(e.clientX-r.left<r.width/2?-1:1)};step()}
+function runner(){let score=0,y=0,vy=0,obs=[],tick=0,dead=false;$('#play').innerHTML=`<p class="center muted">Tape sur le jeu pour sauter au-dessus des obstacles.</p><canvas id="cv" width="360" height="300"></canvas><p class="center scoreline" id="rscore">Score : 0</p><button class="btn" id="jump" style="display:block;margin:auto">SAUTER</button>`;let c=$('#cv'),x=c.getContext('2d');function jump(){if(y===0)vy= -12}$('#jump').onclick=jump;c.onclick=jump;function step(){if(dead)return;tick++;vy+=.55;y=Math.min(0,y+vy);if(tick%70===0)obs.push({x:370});obs.forEach(o=>o.x-=5);if(obs.some(o=>o.x<72&&o.x>35&&y> -35)){dead=true;stopLoops();finish('runner',score,'Obstacle touché !')}obs=obs.filter(o=>o.x>-30);if(tick%8===0){score++;$('#rscore').textContent='Score : '+score}x.fillStyle='#10243a';x.fillRect(0,0,360,300);x.fillStyle='#43d6a0';x.fillRect(0,245,360,5);x.fillStyle='#60a5fa';x.fillRect(45,205+y,35,40);x.fillStyle='#fb7185';obs.forEach(o=>x.fillRect(o.x,210,30,35));raf=requestAnimationFrame(step)}step()}
+function basket(){let score=0,shots=10;$('#play').innerHTML=`<div class="center"><div class="big">🏀</div><p>Il te reste <b id="shots">10</b> tirs. Appuie pour lancer le ballon.</p><button class="btn" id="shoot">LANCER !</button><p class="big" id="hoop">🏀 → 🏀</p><p class="scoreline" id="bscore">Paniers : 0</p><p class="hint">Chaque tir a une chance de réussir. Fais le meilleur score !</p></div>`;$('#shoot').onclick=()=>{if(shots<=0)return;shots--;let ok=Math.random()<.55;if(ok)score++;$('#shots').textContent=shots;$('#hoop').textContent=ok?'🏀 🥅 🎉':'🏀 ↗️';$('#bscore').textContent='Paniers : '+score;if(!shots){$('#shoot').disabled=true;setTimeout(()=>finish('basket',score,'Fin du match !'),500)}}}
+function duel(){let board=Array(9).fill(''),turn='X',over=false;function draw(){let win=winner(board);$('#play').innerHTML=`<p class="center">Toi : ❎ • Ordinateur : ⭕</p><div class="board">${board.map((v,i)=>`<button class="cell" data-c="${i}">${v}</button>`).join('')}</div><p class="center" id="duelmsg">${win?(win==='X'?'Bravo, tu as gagné !':'L’ordinateur a gagné !'):board.every(Boolean)?'Match nul !':'À toi de jouer.'}</p><div class="center"><button class="btn" id="again">Rejouer</button></div>`;document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>play(+b.dataset.c));$('#again').onclick=duel;if(win||board.every(Boolean)){over=true;saveScore('duel',win==='X'?1:0)}}function winner(b){for(let [a,c,d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];return null}function play(i){if(over||board[i])return;board[i]='X';if(!winner(board)&&board.some(v=>!v)){let free=board.map((v,i)=>v?null:i).filter(v=>v!==null);board[free[Math.floor(Math.random()*free.length)]]='O'}draw()}draw()}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+renderHome();
 </script>
-</body>
-</html>
+</body></html>
